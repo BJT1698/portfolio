@@ -100,8 +100,13 @@ export function jsonResume() {
 
 /** Dati strutturati schema.org (ProfilePage + Person) per motori di ricerca e agenti. */
 export function jsonLd() {
+  // WebSite: Google ne usa il name come "nome del sito" nei risultati al posto del dominio.
+  const website = site.url ? [{ '@type': 'WebSite', name: profile.name, alternateName: 'bjt1698.it', url: `${site.url}/` }] : []
+  return { '@context': 'https://schema.org', '@graph': [...website, profilePage()] }
+}
+
+function profilePage() {
   return {
-    '@context': 'https://schema.org',
     '@type': 'ProfilePage',
     ...(site.url && { url: site.url }),
     inLanguage: site.lang,
